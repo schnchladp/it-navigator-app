@@ -1,7 +1,7 @@
 # IT Навигатор
 
 Мобильное приложение на Flutter для поиска IT-стажировок и Junior-вакансий. Приложение сравнивает навыки пользователя
-с требованиями вакансий и показывает, **сколько вакансий станет подходящими, если освоить новый навык**.
+с требованиями вакансий и показывает, сколько вакансий станет подходящими, если освоить новый навык.
 
 Учебный командный проект МГТУ «СТАНКИН», группа ИДБ-25-12.
 
@@ -18,7 +18,7 @@
 ## Как устроено
 
 ```
-hh.ru, «Работа России», SuperJob ──► скрипты загрузки ──► Supabase (PostgreSQL + вход) ◄──► Flutter-приложение
+hh.ru, «Работа России», SuperJob -> скрипты загрузки -> Supabase (PostgreSQL + вход) <-> Flutter-приложение
 ```
 
 - **Приложение** (`lib/`) показывает вакансии и считает соответствие на устройстве. К сайтам с вакансиями оно не обращается.
@@ -39,54 +39,27 @@ flutter pub get
 flutter run -d windows        # или: flutter run -d chrome, эмулятор, подключённый телефон
 ```
 
-Для подключения облачной базы создайте проект на [supabase.com](https://supabase.com), в SQL Editor выполните
-`supabase/schema.sql`, затем `supabase/seed.sql` и `supabase/favorites.sql`. Значения `Project URL` и публичный ключ
-(Project Settings → API) передаются при запуске:
+Запуск с подключением к базе:
 
 ```bash
-flutter run -d windows --dart-define=SUPABASE_URL=https://ваш-проект.supabase.co --dart-define=SUPABASE_ANON_KEY=ваш_публичный_ключ
+flutter run -d windows --dart-define=SUPABASE_URL=https://ivhzoqhcwadyhkyhbmxr.supabase.co --dart-define=SUPABASE_ANON_KEY=sb_publishable_bD9IuMNoBRX05nTqCI2l1w_C3LcGxA5
 ```
+В PowerShell команду нужно вводить одной строкой. При запуске появится экран входа: можно зарегистрироваться по почте и паролю (подтверждение почты не требуется) или продолжить без аккаунта. Вход и избранное работают через базу, поэтому после входа список избранного виден на любом устройстве. Если база недоступна, приложение покажет встроенный набор вакансий.
 
-Сборка APK для Android:
-
-```bash
-flutter build apk --release --split-per-abi --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
+Сборка APK для Android (нужен Android SDK, который устанавливается вместе с Android Studio):
 ```
-
-Публичный ключ можно хранить в приложении, так как данные защищены RLS. Секретный ключ (`service_role`) нужен только
-скриптам загрузки и в приложение не попадает.
-
-## Загрузка вакансий
-
-**hh.ru.** Нужно зарегистрированное на dev.hh.ru приложение. Переменные окружения: `HH_USER_AGENT`
-(`НазваниеПриложения/1.0 (email)`), `HH_CLIENT_ID` и `HH_CLIENT_SECRET` (или готовый `HH_TOKEN`), `SUPABASE_URL`,
-`SUPABASE_SERVICE_KEY`.
-
-```bash
-cd backend
-pip install -r requirements.txt
-python hh_sync.py --dry-run     # показать результат без записи в базу
-python hh_sync.py               # записать в Supabase
+flutter build apk --release --split-per-abi --dart-define=SUPABASE_URL=https://ivhzoqhcwadyhkyhbmxr.supabase.co --dart-define=SUPABASE_ANON_KEY=sb_publishable_bD9IuMNoBRX05nTqCI2l1w_C3LcGxA5
 ```
+Готовые файлы появятся в `build/app/outputs/flutter-apk/`; для большинства телефонов подходит app-arm64-v8a-release.apk.
+Структура базы описана в `supabase/schema.sql`
 
-Скрипт отбирает стажировки и Junior-вакансии в IT, определяет навыки по тексту, добавляет и обновляет вакансии,
-а пропавшие из выдачи помечает неактивными. Для запуска из GitHub Actions есть сценарий `.github/workflows/hh_sync.yml`
-(запускается вручную, секреты задаются в настройках репозитория).
+## Откуда берутся вакансии
+Вакансии собираются из трёх источников и записываются в базу Supabase скриптами:
+* hh.ru: `backend/hh_sync.py`, через официальное API;
+* «Работа России» и SuperJob: `tools/fetch_vacancies.py`.
 
-**«Работа России» и SuperJob.** Ключ нужен только для SuperJob.
+Скрипты отбирают стажировки и Junior-вакансии в IT, определяют навыки по тексту вакансии (справочник в `assets/data/skills.json`), убирают дубликаты и не IT-вакансии, а пропавшие из выдачи вакансии помечают неактивными. Загрузка запускается разработчиками вручную, ключи доступа в репозиторий не входят. Встроенный набор `assets/data/vacancies.json` выгружен из базы скриптом `tools/export_vacancies.py`.
 
-```bash
-python tools/fetch_vacancies.py --superjob-key КЛЮЧ
-```
-
-Скрипт создаёт файл `supabase/import_vacancies.sql`; его содержимое выполняется в Supabase SQL Editor.
-Свои вакансии можно загрузить из таблицы: `python tools/import_csv.py vacancies_template.csv`.
-
-Чтобы обновить встроенный набор вакансий данными из базы:
-
-```bash
-python tools/export_vacancies.py --url https://ваш-проект.supabase.co --key ваш_публичный_ключ
-```
 
 ## Алгоритмы
 
@@ -110,16 +83,12 @@ tools/                загрузка из «Работы России» и Sup
 test/                 тесты расчётов и обработки ошибок
 ```
 
-## Тесты
-
-```bash
-flutter test
-cd backend && python -m unittest test_hh_sync -v
-```
 
 ## Планы развития
 
-- ежедневное автоматическое обновление вакансий (сценарий для GitHub Actions подготовлен, но не включён);
+- ежедневное автоматическое обновление вакансий;
 - отдельная роль администратора для управления справочником навыков и весами;
 - собственные навыки пользователя и уровни владения навыком;
 - уведомления и подборки вакансий.
+- подключение дополнительных площадок с вакансиями;
+- пробный запуск на небольшой группе пользователей.
