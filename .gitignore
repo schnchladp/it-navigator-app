@@ -1,0 +1,29 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+.metadata
+android/local.properties
+android/.gradle/
+android/app/debug
+android/app/profile
+android/app/release
+ios/Pods/
+ios/.symlinks/
+macos/Pods/
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+# Секреты: ключи не добавляем в git
+.env
+backend/.env
+__pycache__/
+*.pyc
+backend/.hh_token_cache
+supabase/import_vacancies.sql
+probe_out/

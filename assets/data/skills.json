@@ -1,0 +1,324 @@
+[
+ {
+  "id": "python",
+  "name": "Python",
+  "category": "Основы",
+  "weight": 3,
+  "aliases": [
+   "python",
+   "питон"
+  ]
+ },
+ {
+  "id": "sql",
+  "name": "SQL",
+  "category": "Основы",
+  "weight": 3,
+  "aliases": [
+   "sql"
+  ]
+ },
+ {
+  "id": "java",
+  "name": "Java",
+  "category": "Основы",
+  "weight": 3,
+  "aliases": [
+   "java"
+  ]
+ },
+ {
+  "id": "javascript",
+  "name": "JavaScript",
+  "category": "Основы",
+  "weight": 3,
+  "aliases": [
+   "javascript",
+   "js"
+  ]
+ },
+ {
+  "id": "typescript",
+  "name": "TypeScript",
+  "category": "Основы",
+  "weight": 2,
+  "aliases": [
+   "typescript"
+  ]
+ },
+ {
+  "id": "git",
+  "name": "Git",
+  "category": "Основы",
+  "weight": 1,
+  "aliases": [
+   "git",
+   "гит"
+  ]
+ },
+ {
+  "id": "linux",
+  "name": "Linux",
+  "category": "Основы",
+  "weight": 1,
+  "aliases": [
+   "linux",
+   "линукс"
+  ]
+ },
+ {
+  "id": "django",
+  "name": "Django",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "django",
+   "джанго"
+  ]
+ },
+ {
+  "id": "fastapi",
+  "name": "FastAPI",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "fastapi"
+  ]
+ },
+ {
+  "id": "flask",
+  "name": "Flask",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "flask"
+  ]
+ },
+ {
+  "id": "spring",
+  "name": "Spring",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "spring"
+  ]
+ },
+ {
+  "id": "rest",
+  "name": "REST API",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "rest",
+   "restful",
+   "rest api"
+  ]
+ },
+ {
+  "id": "postgresql",
+  "name": "PostgreSQL",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "postgresql",
+   "postgres"
+  ]
+ },
+ {
+  "id": "docker",
+  "name": "Docker",
+  "category": "Backend",
+  "weight": 2,
+  "aliases": [
+   "docker",
+   "докер"
+  ]
+ },
+ {
+  "id": "redis",
+  "name": "Redis",
+  "category": "Backend",
+  "weight": 1,
+  "aliases": [
+   "redis"
+  ]
+ },
+ {
+  "id": "html_css",
+  "name": "HTML/CSS",
+  "category": "Frontend",
+  "weight": 2,
+  "aliases": [
+   "html",
+   "css"
+  ]
+ },
+ {
+  "id": "react",
+  "name": "React",
+  "category": "Frontend",
+  "weight": 3,
+  "aliases": [
+   "react"
+  ]
+ },
+ {
+  "id": "vue",
+  "name": "Vue",
+  "category": "Frontend",
+  "weight": 2,
+  "aliases": [
+   "vue"
+  ]
+ },
+ {
+  "id": "manual_testing",
+  "name": "Ручное тестирование",
+  "category": "Тестирование",
+  "weight": 2,
+  "aliases": [
+   "ручное тестирование",
+   "manual testing"
+  ]
+ },
+ {
+  "id": "test_design",
+  "name": "Тест-дизайн",
+  "category": "Тестирование",
+  "weight": 2,
+  "aliases": [
+   "тест-дизайн",
+   "тест-кейс",
+   "тест-кейсы",
+   "test design"
+  ]
+ },
+ {
+  "id": "api_testing",
+  "name": "Тестирование API",
+  "category": "Тестирование",
+  "weight": 2,
+  "aliases": [
+   "тестирование api",
+   "api testing"
+  ]
+ },
+ {
+  "id": "postman",
+  "name": "Postman",
+  "category": "Тестирование",
+  "weight": 1,
+  "aliases": [
+   "postman"
+  ]
+ },
+ {
+  "id": "selenium",
+  "name": "Selenium",
+  "category": "Тестирование",
+  "weight": 2,
+  "aliases": [
+   "selenium"
+  ]
+ },
+ {
+  "id": "pytest",
+  "name": "pytest",
+  "category": "Тестирование",
+  "weight": 2,
+  "aliases": [
+   "pytest"
+  ]
+ },
+ {
+  "id": "jira",
+  "name": "Jira",
+  "category": "Тестирование",
+  "weight": 1,
+  "aliases": [
+   "jira"
+  ]
+ },
+ {
+  "id": "excel",
+  "name": "Excel",
+  "category": "Аналитика",
+  "weight": 2,
+  "aliases": [
+   "excel",
+   "эксель"
+  ]
+ },
+ {
+  "id": "powerbi",
+  "name": "Power BI",
+  "category": "Аналитика",
+  "weight": 2,
+  "aliases": [
+   "power bi",
+   "powerbi"
+  ]
+ },
+ {
+  "id": "statistics",
+  "name": "Статистика",
+  "category": "Аналитика",
+  "weight": 2,
+  "aliases": [
+   "статистика",
+   "статистики",
+   "статистику",
+   "statistics"
+  ]
+ },
+ {
+  "id": "pandas",
+  "name": "pandas",
+  "category": "Аналитика",
+  "weight": 2,
+  "aliases": [
+   "pandas"
+  ]
+ },
+ {
+  "id": "numpy",
+  "name": "NumPy",
+  "category": "ML",
+  "weight": 2,
+  "aliases": [
+   "numpy"
+  ]
+ },
+ {
+  "id": "scikit",
+  "name": "scikit-learn",
+  "category": "ML",
+  "weight": 3,
+  "aliases": [
+   "scikit-learn",
+   "scikit",
+   "sklearn"
+  ]
+ },
+ {
+  "id": "pytorch",
+  "name": "PyTorch",
+  "category": "ML",
+  "weight": 3,
+  "aliases": [
+   "pytorch",
+   "torch"
+  ]
+ },
+ {
+  "id": "ml_basics",
+  "name": "Основы ML",
+  "category": "ML",
+  "weight": 3,
+  "aliases": [
+   "машинное обучение",
+   "machine learning",
+   "ml"
+  ]
+ }
+]
